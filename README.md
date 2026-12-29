@@ -50,6 +50,14 @@ The exit code is 0 only then. `output/` is made new on every run.
 
 To see that a difference is seen, change one digit in a file under `data/history/` and run it again.
 
+## Who has run it
+
+> "On 29 December 2026 Federico Blanco Sánchez-Llanos (invinoveritas) ran it from a clean copy, without network, on Python 3.12 and Node 22: 8 of 8 rings, and both tables match the paper. Beyond the command, he checked that the nine history files are the ones in the register at 65ad551, that make_ring.js is his file from 917dd97, and that the expected tables match the PDF. One changed digit in the gate's history turns the run red. With the published gate ring changed instead, both builders still made the original hash."
+
+These are his words. He wrote one of the two builders, so this is a check by a co-author, not an independent one.
+
+Nobody without a part in the paper has told us of a run yet. If you run it, an issue with what you saw is welcome, also when something does not match.
+
 ## What this shows, and what it does not
 
 - A match shows that the ring is a fixed function of its input file. It does not show that the measurements in that file are true. The paper says so in section 7.
