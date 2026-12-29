@@ -26,7 +26,7 @@ The exit code is 0 only then. `output/` is made new on every run.
 |---|---|
 | `data/history/*.json` | Nine files of dated measurements, as committed on 2026-09-05 in [mcp-conduct-register](https://github.com/ogasurfproject-jpg/mcp-conduct-register) (commit `65ad551`). Eight of them give a ring; the ninth had no measurement in August and is listed in Table 2 |
 | `data/rings/` | The eight published rings, and `2026-08.sha256`, the list of their hashes |
-| `data/ledger/entry_32.txt`, `_34`, `_36` | The three records the paper cites, as bytes: the list of ring hashes, the result, and the correction. The `.ots` files are their OpenTimestamps proofs (optional: `ots verify`, needs the OpenTimestamps client and a Bitcoin node or a block explorer) |
+| `data/ledger/entry_32.txt`, `_34`, `_36` | The three records the paper cites, as bytes: the list of ring hashes, the result, and the correction. **Read 34 together with 36**: entry 34 says that the second builder was written "from the spec alone", and entry 36 corrects that. The `.ots` files are their OpenTimestamps proofs (optional: `ots verify`, needs the OpenTimestamps client and a Bitcoin node or a block explorer) |
 | `data/spec/NENRIN_SPEC_v1.md` | The specification both programs cite |
 | `builders/python/make_ring.py` | The reference builder, by T. Oga. The file the paper names, sha256 `69719fed...` |
 | `builders/node/make_ring.js` | The independent builder, by F. Blanco Sánchez-Llanos, from [invinoveritas](https://github.com/babyblueviper1/invinoveritas) commit `917dd97`. The file the paper names, sha256 `5167188a...` |
@@ -54,8 +54,17 @@ To see that a difference is seen, change one digit in a file under `data/history
 
 - A match shows that the ring is a fixed function of its input file. It does not show that the measurements in that file are true. The paper says so in section 7.
 - The input files were made and committed by the first author, who also runs the service that measured them.
-- The two builders were written by two people who knew each other's work. The second one had run the first builder as a black box and had read the published rings before writing his own (section 4.2).
+- The two builders were written by two people who knew each other's work. The second one had run the first builder as a black box and had read the published rings before writing his own. That he had not read the body of the first builder is his own statement, and nobody can check it (section 4.2).
+- A match does not show that both programs are right. The specification names 11 of a ring's 20 fields. The second author learned the other nine from the published rings. If the first builder had made a mistake that shows in those rings, he could have copied it, and the two would still match.
 - Sections 1 to 4 and 6 to 9 of the paper hold no other number that comes from a computation in this directory. Table 3 is a comparison of the two programs made by reading them.
+
+## Write a third builder without seeing a ring
+
+The last point can be closed, but only by somebody else. [`THIRD_BUILDER.md`](THIRD_BUILDER.md) names all twenty fields and the bytes in words, so that a builder can be written without a look at a ring or at either program. The hashes it has to meet were put in Bitcoin on 2026-09-05. The page was written afterwards and is not part of the paper.
+
+    python3 checks/page_is_enough.py
+
+builds the eight rings from that page and compares the hashes. It shows that nothing is missing in the page. It is by the first author and shows no more than that.
 
 ## Later months
 
