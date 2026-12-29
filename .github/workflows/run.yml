@@ -24,7 +24,6 @@ jobs:
           - { os: ubuntu-latest, python: "3.14", node: "24" }
           - { os: macos-latest, python: "3.13", node: "22" }
           - { os: windows-latest, python: "3.13", node: "22" }
-    continue-on-error: true
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
