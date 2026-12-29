@@ -1,0 +1,21 @@
+---
+version: https://codecheck.org.uk/spec/config/2.0/
+
+manifest:
+  - file: output/table1.csv
+    comment: "Table 1: the counts of the eight August 2026 rings, and whether both builders made the same bytes"
+  - file: output/table2.csv
+    comment: "Table 2: the SHA-256 of every artifact"
+  - file: output/ring_hashes.csv
+    comment: "The full hashes behind Table 1"
+  - file: output/node_builder_log.txt
+    comment: "What the Node.js builder printed (section 4.2 and Table 1, last column)"
+
+paper:
+  title: "Same File In, Same Bytes Out: Reproducible Conduct Records for Agent-Facing Services, Tested by an Independent Reimplementation"
+  authors:
+    - name: Toshikatsu Oga
+      ORCID: 0009-0000-9180-903X
+    - name: Federico Blanco Sánchez-Llanos
+      ORCID: 0009-0008-2777-1370
+  reference: https://ssrn.com/abstract=7419998
