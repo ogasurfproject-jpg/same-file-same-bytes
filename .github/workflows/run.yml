@@ -2,6 +2,8 @@ name: The paper's tables
 
 # Runs the one command of this repository on machines that have never seen it, with the oldest and a current version of
 # both languages, and with the network cut after the checkout.
+# The Mac is in mac.yml and starts by hand only: GitHub sometimes has no Mac to lend, and then a run that waited for
+# one ended red without having run anything (2026-12-29).
 
 on:
   push:
@@ -22,7 +24,6 @@ jobs:
         include:
           - { os: ubuntu-24.04, python: "3.8", node: "14" }
           - { os: ubuntu-latest, python: "3.14", node: "24" }
-          - { os: macos-latest, python: "3.13", node: "22" }
           - { os: windows-latest, python: "3.13", node: "22" }
     runs-on: ${{ matrix.os }}
     steps:
